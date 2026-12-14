@@ -14,7 +14,7 @@
 
 ## Decisões pendentes
 - [x] Ferramenta de agendamento: **Cal.com** (decidido em 2026-12-14).
-- [ ] Criar a conta no Cal.com, configurar os eventos e passar o link (ex.: `https://cal.com/elciojunior/15min`).
+- [x] Conta criada e link "Conversa de 15 min": `https://cal.com/elcio-junior-ccuu7y/15min`. Se o usuário do Cal.com mudar, trocar só em `src/data/links.ts`.
 - [ ] Quais tipos de vínculo aceitar e com quais fusos ter sobreposição?
 
 ## Pronto quando
