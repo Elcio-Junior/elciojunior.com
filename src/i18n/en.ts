@@ -36,6 +36,7 @@ export const en: UIStrings = {
     ],
     location: 'Viseu, Portugal',
     ctaContact: 'Get in touch',
+    ctaBooking: 'Book 15 min',
     ctaExperience: 'See experience',
   },
   sections: {
@@ -45,5 +46,6 @@ export const en: UIStrings = {
     education: 'Education',
     contact: 'Contact',
   },
-  contactText: "Let's talk? Find me on the channels below.",
+  contactText: "Let's talk? Book 15 minutes or find me on the channels below.",
+  contactBooking: 'Book a 15-min call',
 };

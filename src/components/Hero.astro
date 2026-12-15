@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import profile from '../assets/img/profile.png';
 import SocialIcons from './SocialIcons.astro';
+import { bookingUrl } from '../data/links';
 import { useTranslations, type Locale } from '../i18n';
 
 interface Props {
@@ -23,6 +24,9 @@ const t = useTranslations(locale);
     <p class="loc">{t.hero.location}</p>
     <div class="cta">
       <a class="btn primary" href="#contact">{t.hero.ctaContact}</a>
+      <a class="btn" href={bookingUrl} target="_blank" rel="noopener" aria-label={`${t.hero.ctaBooking} ${t.socials.newTab}`}>
+        {t.hero.ctaBooking}
+      </a>
       <a class="btn" href="#experience">{t.hero.ctaExperience}</a>
     </div>
   </div>
