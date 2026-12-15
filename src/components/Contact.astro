@@ -1,5 +1,6 @@
 ---
 import { links } from '../data/links';
+import BookingButton from './BookingButton.astro';
 import { useTranslations, type Locale } from '../i18n';
 
 interface Props {
@@ -13,6 +14,7 @@ const t = useTranslations(locale);
 <div class="card contact">
   <p>{t.contactText}</p>
   <div class="links" id="links">
+    <BookingButton label={t.contactBooking} primary />
     {
       links.map((link) =>
         link.url.startsWith('http') ? (

@@ -7,3 +7,6 @@ export const links: SocialLink[] = [
   // +351 913 442 629 (Portugal), no formato do wa.me: só dígitos, com o código do país
   { label: 'WhatsApp', url: 'https://wa.me/351913442629', icon: 'whatsapp' },
 ];
+
+/** Agendamento no Cal.com. Abre em pop-up no site (BookingButton.astro); sem JS, é um link comum. */
+export const bookingUrl = 'https://cal.com/elcio-junior-ccuu7y/15min';

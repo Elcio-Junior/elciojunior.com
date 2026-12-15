@@ -26,6 +26,8 @@ export interface UIStrings {
     summary: string[];
     location: string;
     ctaContact: string;
+    /** Botão que abre o agendamento no Cal.com (nova aba). */
+    ctaBooking: string;
     ctaExperience: string;
   };
   sections: {
@@ -36,4 +38,6 @@ export interface UIStrings {
     contact: string;
   };
   contactText: string;
+  /** Botão de agendamento na seção de contato. */
+  contactBooking: string;
 }

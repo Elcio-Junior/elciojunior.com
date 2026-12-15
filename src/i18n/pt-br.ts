@@ -36,6 +36,7 @@ export const ptBr: UIStrings = {
     ],
     location: 'Viseu, Portugal',
     ctaContact: 'Fale comigo',
+    ctaBooking: 'Agendar 15 min',
     ctaExperience: 'Ver experiência',
   },
   sections: {
@@ -45,5 +46,6 @@ export const ptBr: UIStrings = {
     education: 'Formação',
     contact: 'Contato',
   },
-  contactText: 'Vamos conversar? Me encontre nos canais abaixo.',
+  contactText: 'Vamos conversar? Agende 15 minutos ou me encontre nos canais abaixo.',
+  contactBooking: 'Agendar conversa de 15 min',
 };
