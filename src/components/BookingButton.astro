@@ -1,0 +1,88 @@
+---
+// Botão de agendamento no Cal.com. O HTML é um link comum para a página de agendamento (funciona
+// sem JS). Com JS, o clique abre a agenda num pop-up dentro do site, e o script do Cal.com só é
+// baixado nesse primeiro clique: quem não agenda não carrega nada de terceiros.
+import { bookingUrl } from '../data/links';
+
+interface Props {
+  label: string;
+  primary?: boolean;
+}
+
+const { label, primary = false } = Astro.props;
+// "usuario/evento", formato que o embed do Cal.com espera
+const calLink = new URL(bookingUrl).pathname.replace(/^\/|\/$/g, '');
+---
+
+<a
+  class:list={['btn', { primary }]}
+  href={bookingUrl}
+  target="_blank"
+  rel="noopener"
+  aria-haspopup="dialog"
+  data-booking={calLink}
+>
+  {label}
+</a>
+
+<script>
+  type CalFn = ((...args: unknown[]) => void) & { q?: unknown[][]; ns?: Record<string, CalFn>; loaded?: boolean };
+
+  declare global {
+    interface Window {
+      Cal?: CalFn;
+    }
+  }
+
+  const NAMESPACE = '15min';
+  const ORIGIN = 'https://app.cal.com';
+
+  // Fila do snippet oficial do Cal.com, reescrita de forma legível: guarda as chamadas até o
+  // embed.js carregar e processá-las.
+  function loadCal(onError: () => void): CalFn {
+    const cal: CalFn = Object.assign(
+      (...args: unknown[]) => {
+        if (args[0] === 'init' && typeof args[1] === 'string') {
+          const ns = args[1];
+          const api: CalFn = Object.assign((...a: unknown[]) => void api.q!.push(a), { q: [] as unknown[][] });
+          cal.ns![ns] ??= api;
+          cal.ns![ns].q!.push(args);
+          cal.q!.push(['initNamespace', ns]);
+          return;
+        }
+        cal.q!.push(args);
+      },
+      { q: [] as unknown[][], ns: {} as Record<string, CalFn>, loaded: true },
+    );
+    window.Cal = cal;
+
+    const script = document.createElement('script');
+    script.src = `${ORIGIN}/embed/embed.js`;
+    script.async = true;
+    script.onerror = onError;
+    document.head.append(script);
+
+    cal('init', NAMESPACE, { origin: ORIGIN });
+    cal.ns![NAMESPACE]('ui', { hideEventTypeDetails: false, layout: 'month_view' });
+    return cal;
+  }
+
+  function openBooking(link: HTMLAnchorElement) {
+    // Se o script for bloqueado (rede, bloqueador de anúncios), cai no comportamento de link.
+    const cal = window.Cal ?? loadCal(() => window.open(link.href, '_blank', 'noopener'));
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    cal.ns![NAMESPACE]('modal', {
+      calLink: link.dataset.booking,
+      config: { layout: 'month_view', theme },
+    });
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-booking]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      // Ctrl/Cmd/Shift+clique continuam abrindo em nova aba ou janela
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openBooking(link);
+    });
+  });
+</script>
